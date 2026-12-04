@@ -45,7 +45,7 @@ function SingleBubble({ item, index, total, theme, visible, onSelect }) {
 
   const isTeam = item.type === 'team';
 
-  const { bubblePos, curvePoints, scaleFactor } = useMemo(() => {
+  const { bubblePos, curvePoints, scaleFactor, twinkleDelay } = useMemo(() => {
     const r1 = seededRandom(index * 13 + 7);
     const r2 = seededRandom(index * 29 + 19);
     const r3 = seededRandom(index * 47 + 31);
