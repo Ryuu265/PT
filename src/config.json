@@ -1,0 +1,33 @@
+{
+  "roomTitle": "Tim Kita",
+  "theme": {
+    "bgCenter": "#3a2314",
+    "bgEdge": "#140b06",
+    "wallBack": "#5b3a22",
+    "wallRightFront": "#4d311d",
+    "wallLeft": "#573820",
+    "floor": "#6e4626",
+    "floorLine": "#4a2d17",
+    "woodFrame": "#3e2614",
+    "doorRed": "#c8472f",
+    "doorPanel": "#a8381f",
+    "doorGold": "#d9a24a",
+    "chairWoodDark": "#84402a",
+    "chairWoodLight": "#9a5232",
+    "lanternGlow": "#ffa850",
+    "plantGlow": "#ff9642",
+    "cushionGreen": "#2f8a5a",
+    "potTerracotta": "#c0653a",
+    "leafDark": "#1fa855",
+    "leafLight": "#3fd06e",
+    "bubbleLine": "#e8b474",
+    "bubbleLineHover": "#ffe3a8",
+    "teamBubbleColor": "#d9534f",
+    "companyBubblePalette": [
+      "#2a8f8c",
+      "#d49b27",
+      "#6f5cc4",
+      "#2f8c58"
+    ]
+  }
+}

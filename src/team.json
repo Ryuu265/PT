@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Arya",
+    "role": "Designer & Pemimpin",
+    "photo": "",
+    "url": "https://example.com/arya"
+  },
+  {
+    "name": "Ajria",
+    "role": "Developer",
+    "photo": "",
+    "url": "https://example.com/ajria"
+  },
+  {
+    "name": "Zidane",
+    "role": "Developer",
+    "photo": "",
+    "url": "https://example.com/zidane"
+  }
+]
