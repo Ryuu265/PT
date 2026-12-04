@@ -186,9 +186,9 @@ export default function CameraRig({
         enableDamping
         dampingFactor={0.07}
         minDistance={10}
-        maxDistance={28}
+        maxDistance={38}
         minPolarAngle={Math.PI * 0.14}
-        maxPolarAngle={Math.PI * 0.52}
+        maxPolarAngle={Math.PI * 0.485}
         autoRotate={isOrbitEnabled && !reducedMotion && !userInteracted}
         autoRotateSpeed={0.5}
         onStart={onUserInteract}

@@ -151,6 +151,9 @@ export default function Bookshelf({ woodColor = '#3e2614' }) {
       <group position={[-3.68, 0, -1.7]} rotation={[0, Math.PI / 2, 0]}>
         <ShelfUnit width={3.3} height={10.5} depth={0.62} levels={8} seedOffset={2} woodTex={woodTex} woodColor={woodColor} />
       </group>
+
+      {/* Warm PointLight in front of back bookshelf so colorful books stand out */}
+      <pointLight position={[-1.2, 5.2, -1.85]} color="#ffd29a" intensity={0.95} distance={10} decay={1.5} />
     </group>
   );
 }

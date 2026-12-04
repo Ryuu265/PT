@@ -208,12 +208,23 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 2.5px solid rgba(255, 244, 226, 0.92);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 240, 212, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
+  animation: bubble-twinkle 3.4s ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes bubble-twinkle {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.24);
+  }
 }
 
 .scene-bubble.is-team .scene-bubble-circle {
@@ -259,6 +270,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scene-bubble,
+  .scene-bubble-circle,
   .loading-spinner,
   .exit-button,
   .team-chip {

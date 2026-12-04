@@ -77,6 +77,7 @@ function SingleBubble({ item, index, total, theme, visible, onSelect }) {
       bubblePos: [bx, height, bz],
       curvePoints: curve.getPoints(24),
       scaleFactor: isTeam ? 1.18 : 0.88 + r2 * 0.24,
+      twinkleDelay: `${(r3 * 3.5).toFixed(2)}s`,
     };
   }, [index, total, isTeam]);
 
@@ -106,7 +107,7 @@ function SingleBubble({ item, index, total, theme, visible, onSelect }) {
         <button
           type="button"
           className={`scene-bubble ${isTeam ? 'is-team' : ''} ${hovered ? 'is-hovered' : ''}`}
-          style={{ '--bubble-scale': scaleFactor }}
+          style={{ '--bubble-scale': scaleFactor, '--twinkle-delay': twinkleDelay }}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           onPointerDown={(e) => {
@@ -130,7 +131,10 @@ function SingleBubble({ item, index, total, theme, visible, onSelect }) {
         >
           <span
             className="scene-bubble-circle"
-            style={{ backgroundColor: item.color }}
+            style={{
+              backgroundColor: item.color,
+              boxShadow: `0 0 18px 3px ${item.color}, 0 6px 18px rgba(0, 0, 0, 0.55)`,
+            }}
           >
             {isTeam ? <PeopleIcon /> : <BookIcon />}
           </span>

@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas } from '@react-three/fiber';
 import { useProgress } from '@react-three/drei';
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
@@ -16,6 +16,7 @@ import Lanterns from './components/Lantern';
 import FloatingPlants from './components/FloatingPlant';
 import Bubbles from './components/Bubble';
 import CameraRig from './components/CameraRig';
+import OceanWorld from './components/OceanWorld';
 
 import companyData from './company.json';
 import teamData from './team.json';
@@ -50,60 +51,6 @@ function LoadingOverlay({ sceneReady }) {
         Memuat {config.roomTitle}... {Math.round(progress)}%
       </p>
     </div>
-  );
-}
-
-function BackgroundStars({ reducedMotion }) {
-  const pointsRef = useRef();
-  const count = 140;
-
-  const { positions, colors } = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    const col = new Float32Array(count * 3);
-    const palette = [
-      new THREE.Color('#fff4e0'),
-      new THREE.Color('#ffdca8'),
-      new THREE.Color('#ffbe78'),
-    ];
-
-    for (let i = 0; i < count; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 28 + Math.random() * 22;
-
-      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pos[i * 3 + 1] = 2 + Math.abs(r * Math.cos(phi)) * 0.85;
-      pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-
-      const c = palette[i % palette.length];
-      col[i * 3] = c.r;
-      col[i * 3 + 1] = c.g;
-      col[i * 3 + 2] = c.b;
-    }
-    return { positions: pos, colors: col };
-  }, []);
-
-  useFrame(({ clock }) => {
-    if (reducedMotion || !pointsRef.current) return;
-    pointsRef.current.rotation.y = clock.getElapsedTime() * 0.01;
-  });
-
-  return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
-        <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.16}
-        vertexColors
-        transparent
-        opacity={0.68}
-        sizeAttenuation
-        depthWrite={false}
-        fog={false}
-      />
-    </points>
   );
 }
 
@@ -194,7 +141,7 @@ export default function App() {
     <div
       className="app-container"
       style={{
-        background: `radial-gradient(circle at center, ${theme.bgCenter} 0%, ${theme.bgEdge} 82%)`,
+        background: 'radial-gradient(circle at center, #12203a 0%, #030516 85%)',
       }}
     >
       {/* Top Header & Hint */}
@@ -264,7 +211,7 @@ export default function App() {
       <Canvas
         shadows="soft"
         dpr={[1, 2]}
-        camera={{ position: [12.5, 11.5, -13.5], fov: 42, near: 0.2, far: 110 }}
+        camera={{ position: [12.5, 11.5, -13.5], fov: 42, near: 0.2, far: 260 }}
         gl={{
           alpha: true,
           antialias: true,
@@ -274,11 +221,11 @@ export default function App() {
         onCreated={() => setSceneReady(true)}
       >
         <Suspense fallback={null}>
-          <fog attach="fog" args={[theme.bgEdge, 24, 52]} />
-          <BackgroundStars reducedMotion={reducedMotion} />
+          <color attach="background" args={['#030516']} />
+          <OceanWorld reducedMotion={reducedMotion} />
 
           {/* Exact Warm Night Lighting */}
-          <ambientLight color="#ffd9a8" intensity={0.55} />
+          <ambientLight color="#ffd9a8" intensity={0.7} />
           <directionalLight
             position={[9, 16, 10]}
             color="#ffe0b8"
